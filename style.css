@@ -1,0 +1,80 @@
+:root{
+  --hole-size: 110px;
+  --mole-size: 82px;
+}
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+.board{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  justify-items: center;
+  padding: 12px;
+  background: linear-gradient(180deg,#fff,#f7f7f9);
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.06);
+}
+
+.hole{
+  width: var(--hole-size);
+  height: var(--hole-size);
+  background: radial-gradient(circle at 50% 20%, #6b4f2a, #321f13);
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  cursor: pointer;
+}
+
+.hole:active {
+  transform: scale(0.97);
+}
+
+.mole{
+  width: var(--mole-size);
+  height: var(--mole-size);
+  background: linear-gradient(180deg,#9b6c3b,#7a4f2a);
+  border-radius: 50%;
+  position: absolute;
+  bottom: -120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: bottom 0.18s ease;
+  box-shadow: 0 6px 8px rgba(0,0,0,0.25);
+  user-select: none;
+}
+
+.mole .eye{
+  width: 10px;
+  height: 10px;
+  background: #111;
+  border-radius: 50%;
+  margin: 0 6px;
+  box-shadow: 18px 0 0 #111;
+}
+
+.mole.up {
+  bottom: 12px;
+}
+
+.hit {
+  animation: hitAnim 300ms ease forwards;
+}
+
+@keyframes hitAnim {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.6); opacity: 0; }
+}
+
+@media (max-width: 575px) {
+  :root {
+    --hole-size: 90px;
+    --mole-size: 64px;
+  }
+}
